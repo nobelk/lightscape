@@ -7,10 +7,20 @@ Run `npm ci` and `npm run dev` to work locally.
 ## Add a post
 
 1. Save a photograph in `src/photos/`.
-2. Copy `src/posts/quiet-water.md` to a new Markdown file in the same directory. The filename becomes the URL under `/journal/`.
+2. Create a Markdown file in `src/posts/`. The filename becomes the URL under `/journal/`.
 3. Update the title, date, description, relative cover path, alt text and body. Add `draft: true` to the frontmatter to show a post only in development.
 
-The sample post is public in the build. Replace it or mark it as a draft before publishing.
+Example frontmatter for `src/posts/first-light.md` with a photo in `src/photos/`:
+
+```yaml
+---
+title: First Light
+date: 2026-12-25
+description: Sunrise over the hills.
+cover: ../photos/sunrise.jpg
+alt: Golden light on a ridge above a foggy valley.
+---
+```
 
 ## Publish
 
