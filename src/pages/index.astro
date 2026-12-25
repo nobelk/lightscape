@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import { journal, formatDate } from '../journal';
+
+const posts = await journal();
+---
+<Page title="Lightscape | Photography journal" description="A photography journal by Lightscape.">
+  <h1>Photography journal</h1>
+  {posts.map(({ id, data }, index) => (
+    <a class="entry" href={`${import.meta.env.BASE_URL}journal/${id}/`}>
+      <Image src={data.cover} alt={data.alt} layout="constrained" width={1200} priority={index === 0} />
+      <h2>{data.title}</h2>
+      <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    </a>
+  ))}
+</Page>

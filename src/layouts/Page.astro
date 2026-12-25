@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Lightscape" href={import.meta.env.BASE_URL + "rss.xml"} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={import.meta.env.BASE_URL}>Lightscape</a>
+      <nav><a href={import.meta.env.BASE_URL}>Journal</a><a href={import.meta.env.BASE_URL + "rss.xml"}>RSS</a></nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+<style is:global>
+  body {
+    margin: auto;
+    width: min(90%, 1200px);
+    background: #faf9f5;
+    color: #21251f;
+    font: 18px/1.65 Georgia, serif;
+    padding-bottom: 5rem;
+  }
+  header, nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  header { padding: 2rem 0 3rem; }
+  a { color: inherit; text-underline-offset: .25em; }
+  header a, .entry { text-decoration: none; }
+  a:hover { color: #795335; }
+  .brand { font-size: clamp(1.65rem, 5vw, 2.3rem); letter-spacing: -.055em; }
+  nav, time { font: 14px/1.5 system-ui, sans-serif; }
+  time { color: #606359; }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2 { font-weight: normal; line-height: 1.13; letter-spacing: -.04em; }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); margin: .3em 0 .6em; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); margin: .4em 0 0; }
+  .entry { display: block; margin-bottom: 4rem; }
+  .entry img { aspect-ratio: 2 / 1; object-fit: cover; }
+  .entry:hover h2 { text-decoration: underline; }
+  .prose { max-width: 65ch; margin: 2.5rem auto; }
+  @media (max-width: 600px) {
+    .entry img { aspect-ratio: 4 / 3; }
+    header { padding: 1rem 0 2rem; }
+  }
+</style>

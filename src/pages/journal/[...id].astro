@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { journal, formatDate } from '../../journal';
+
+export async function getStaticPaths() {
+  return (await journal()).map(post => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+---
+<Page title={data.title + ' | Lightscape'} description={data.description}>
+  <article>
+    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    <h1>{data.title}</h1>
+    <Image src={data.cover} alt={data.alt} layout="constrained" width={1200} priority />
+    <div class="prose"><Content /></div>
+  </article>
+</Page>
