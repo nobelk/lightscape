@@ -21,6 +21,7 @@ const { title, description } = Astro.props;
       <nav><a href={import.meta.env.BASE_URL}>Journal</a><a href={import.meta.env.BASE_URL + "rss.xml"}>RSS</a></nav>
     </header>
     <main><slot /></main>
+    <footer>Original photography and writing © 2026 Dr. Nobel Khandaker. All Rights Reserved.</footer>
   </body>
 </html>
 <style is:global>
@@ -44,6 +45,11 @@ const { title, description } = Astro.props;
   a:hover { color: #795335; }
   .brand { font-size: clamp(1.65rem, 5vw, 2.3rem); letter-spacing: -.055em; }
   nav, time { font: 14px/1.5 system-ui, sans-serif; }
+  footer {
+    margin-top: 4rem;
+    color: #606359;
+    font: 14px/1.5 system-ui, sans-serif;
+  }
   time { color: #606359; }
   img { display: block; width: 100%; height: auto; }
   h1, h2 { font-weight: normal; line-height: 1.13; letter-spacing: -.04em; }
